@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/claude-todo/',
+  base: process.env.GITHUB_ACTIONS ? '/claude-todo/' : '/',
   plugins: [react(), tailwindcss()],
   test: {
     globals: true,
